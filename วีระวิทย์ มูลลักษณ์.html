@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>วิชาคอมพิวเตอร์เพื่อการออกแบบ</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biography | วิชาคอมพิวเตอร์เพื่อการออกแบบ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Base Styles --- */
+        body {
+            margin: 0;
+            background: radial-gradient(circle, #1a1a1a, #000);
+            color: #ff3333;
+            font-family: 'Press Start 2P', monospace;
+            text-align: center;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            padding: 40px 20px;
+            border-bottom: 4px solid #ff0000;
+            box-shadow: 0 0 20px red;
+            background: #000;
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 22px;
+            text-shadow: 3px 3px 0 #000;
+        }
+
+        header p {
+            color: #00ff99;
+            font-size: 10px;
+            margin-top: 15px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 16px;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 0 black;
+        }
+
+        /* --- Bio Section --- */
+        .bio {
+            background: #111;
+            border: 3px solid #ff3333;
+            padding: 30px;
+            box-shadow: 0 0 20px #ff0000;
+            margin-bottom: 50px;
+            font-size: 9px;
+            color: #cccccc;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .bio span {
+            color: #00ff99;
+        }
+
+        /* --- Mission Cards Grid --- */
+        .missions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111;
+            border: 3px solid #ff3333;
+            padding: 25px;
+            box-shadow: 0 0 15px #ff0000;
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00ff99;
+            border-color: #00ff99;
+            z-index: 5;
+        }
+
+        .card h3 {
+            font-size: 12px;
+            color: #ff3333;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 9px;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        /* --- Detail Sections --- */
+        .detail-section {
+            display: none;
+            padding: 80px 20px;
+            min-height: 80vh;
+            border-top: 2px dashed #333;
+        }
+
+        .detail-section:target {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .box {
+            max-width: 700px;
+            margin: auto;
+            background: #111;
+            border: 4px solid #ff3333;
+            padding: 40px;
+            box-shadow: 0 0 25px red;
+        }
+
+        .box h3 {
+            color: #00ff99;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .box p {
+            font-size: 10px;
+            line-height: 2;
+            color: #cccccc;
+            margin-bottom: 40px;
+        }
+
+        /* --- BUTTON STYLES --- */
+        
+        /* ปุ่มดูผลงาน (Project Link) */
+        .project-btn {
+            display: inline-block;
+            font-size: 10px;
+            color: #fff;
+            background: #ff3333; /* สีแดง */
+            text-decoration: none;
+            padding: 15px 25px;
+            box-shadow: 5px 5px 0 #00ff99; /* เงาสีเขียว */
+            transition: 0.2s;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-right: 10px; /* เพิ่มระยะห่างระหว่างปุ่ม */
+            cursor: pointer;
+        }
+
+        .project-btn:hover {
+            background: #00ff99;
+            color: #000;
+            box-shadow: 5px 5px 0 #fff;
+            transform: translate(-2px, -2px);
+        }
+
+        /* ปุ่มย้อนกลับ (Back Link) */
+        .back-btn {
+            display: inline-block;
+            font-size: 9px;
+            color: #000;
+            background: #00ff99; /* สีเขียว */
+            text-decoration: none;
+            padding: 15px 25px;
+            box-shadow: 5px 5px 0 #ff3333; /* เงาสีแดง */
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #ff3333;
+            color: #fff;
+            box-shadow: 5px 5px 0 #fff;
+            transform: translate(-2px, -2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 25px;
+            border-top: 3px solid #ff0000;
+            font-size: 9px;
+            color: #00ff99;
+            box-shadow: 0 0 15px red;
+            background: #000;
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>STUDENT BIOGRAPHY</h1>
+    <p>รวมงานทุกอย่างของเทอมนี้ | วิชาคอมพิวเตอร์เพื่อการออกแบบ</p>
+</header>
+
+<div id="main-menu">
+    <section>
+        <h2>PROFILE DATA</h2>
+        <div class="bio">
+            NAME : <span>นายวีระวิทย์ มูลลักษณ์</span><br>
+            CLASS : <span>ม.4/3</span><br>
+            SUBJECT : <span>ออกแบบคอมพิวเตอร์</span><br>
+            TERM : <span>ภาคเรียนที่ 2</span><br><br>
+            DESCRIPTION :<br>
+            นำงานทั้งหมดในเทอมนี้มาใส่ในเว็ปไซต์ [วิชาคอมพิวเตอร์เพื่อการออกแบบ]
+        </div>
+    </section>
+
+    <section>
+        <h2>MISSION SELECT</h2>
+        <div class="missions">
+            <a href="#mission01" class="card">
+                <h3>MISSION 01</h3>
+                <p>คอมพิวเตอร์เพื่อการออกแบบ</p>
+            </a>
+
+            <a href="#mission02" class="card">
+                <h3>MISSION 02</h3>
+                <p>ใบปลิวแนะนำตัวเอง</p>
+            </a>
+
+            <a href="#mission03" class="card">
+                <h3>MISSION 03</h3>
+                <p>ใบปลิว (Flyer)</p>
+            </a>
+
+            <a href="#mission04" class="card">
+                <h3>MISSION 04</h3>
+                <p>Christmas Card</p>
+            </a>
+
+            <a href="#mission05" class="card">
+                <h3>MISSION 05</h3>
+                <p>Happy New Year Card</p>
+            </a>
+
+            <a href="#mission06" class="card">
+                <h3>MISSION 06</h3>
+                <p>นิตยสาร / Magazine</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+<section id="mission01" class="detail-section">
+    <h2>MISSION 01 : DETAILS</h2>
+    <div class="box">
+        <h3>คอมพิวเตอร์เพื่อการออกแบบ</h3>
+        <p>
+            รายละเอียดงานชิ้นที่ 1<br>
+            พื้นฐานการใช้คอมพิวเตอร์ เพื่อสร้างงานออกแบบ<br>
+        </p>
+
+        <a href="https://docs.google.com/document/d/1zT1b4PswZrwdG_Jj8IGtTn5ltHmzK96_72L7dNB4sAc/edit?usp=sharing" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (DOCS)
+        </a>
+        
+        <a href="https://www.canva.com/design/DAHAj_iw8kE/BNkkNKpQkTECh3o4fOvu0g/edit?utm_content=DAHAj_iw8kE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA)
+        </a>
+        <br><br>
+
+        <a href="#main-menu" class="back-btn">← BACK TO MENU</a>
+    </div>
+</section>
+
+<section id="mission02" class="detail-section">
+    <h2>MISSION 02 : DETAILS</h2>
+    <div class="box">
+        <h3>ใบปลิวแนะนำตัวเอง</h3>
+        <p>
+            รายละเอียดงานชิ้นที่ 2<br>
+            การสื่อสารตัวตนผ่านงานออกแบบกราฟิก<br>
+            การเลือกใช้ฟอนต์และสีที่เหมาะสมกับบุคลิกภาพ
+        </p>
+
+        <a href="https://www.canva.com/design/DAHAhHvJPnM/mf6-G6Zmno-LFITCe-QZKA/edit?utm_content=DAHAhHvJPnM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA)
+        </a>
+        <br><br>
+
+        <a href="#main-menu" class="back-btn">← BACK TO MENU</a>
+    </div>
+</section>
+
+<section id="mission03" class="detail-section">
+    <h2>MISSION 03 : DETAILS</h2>
+    <div class="box">
+        <h3>ใบปลิว (Flyer)</h3>
+        <p>รายระเอียดงาน
+            หัวข้อ เชิญชวนร่วมกิจกรรมคืนสู่เหย้า รร มีร้าานค้าจาก นักเรียนสายชั้นต่างๆ  รวมถึง การจำหน่ายของที่ระลึกประจำงาน ให้นักเรียน ออกแบบ เองละเอียดงานชิ้นที่ 3<br>
+            <br>
+            การจัดองค์ประกอบศิลป์ (Composition)
+        </p>
+
+        <a href="https://www.canva.com/design/DAG7ubVhDbE/GRbT6CVHo7HpYV19L6-nQw/edit?utm_content=DAG7ubVhDbE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA)
+        </a>
+        <br><br>
+
+        <a href="#main-menu" class="back-btn">← BACK TO MENU</a>
+    </div>
+</section>
+
+<section id="mission04" class="detail-section">
+    <h2>MISSION 04 : DETAILS</h2>
+    <div class="box">
+        <h3>Christmas Card</h3>
+        <p>
+            รายละเอียดงานชิ้นที่ 4<br>
+            การออกแบบตามเทศกาลคริสต์มาส<br>
+            การใช้ชุดสี แดง-เขียว และการตกแต่งกราฟิก
+        </p>
+
+        <a href="https://www.canva.com/design/DAHAn3SBJzk/QRb-tXWMD4bXqNzW4m5Sqg/edit?utm_content=DAHAn3SBJzk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA 1)
+        </a>
+
+        <a href="https://www.canva.com/design/DAHAn_DJ_Lk/GvRLlaABxzXfcH4CnySsbQ/edit?utm_content=DAHAn_DJ_Lk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA 2)
+        </a>
+
+        <a href=https://www.canva.com/design/DAG8ThlUQtI/gkE8eowmColGt-Jw1KoKcw/edit?utm_content=DAG8ThlUQtI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA 3)
+        </a>
+        
+        <br><br>
+        <a href="#main-menu" class="back-btn">← BACK TO MENU</a>
+    </div>
+</section>
+
+<section id="mission05" class="detail-section">
+    <h2>MISSION 05 : DETAILS</h2>
+    <div class="box">
+        <h3>Happy New Year Card</h3>
+        <p>
+            รายละเอียดงานชิ้นที่ 5<br>
+            การ์ดอวยพรปีใหม่<br>
+            ส่งความสุขผ่านงานดีไซน์ดิจิทัล
+        </p>
+
+        <a href="https://docs.google.com/document/d/1wdasK9f4UGpj0w8OKVo2ljlR4_1sFFgyuZ9rm5EA2YI/edit?usp=sharing" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (DOCS)
+        </a>
+        <br><br>
+
+        <a href="#main-menu" class="back-btn">← BACK TO MENU</a>
+    </div>
+</section>
+
+<section id="mission06" class="detail-section">
+    <h2>MISSION 06 : DETAILS</h2>
+    <div class="box">
+        <h3>นิตยสาร / Magazine</h3>
+        <p>
+            รายละเอียดงานชิ้นที่ 6<br>
+            โปรเจกต์ใหญ่: การออกแบบเลย์เอาต์นิตยสาร<br>
+            การจัดหน้าคู่ (Spread) และการนำเสนอเนื้อหา
+        </p>
+
+        <a href="https://www.canva.com/design/DAHAj6RL9vc/qwT7E8N3AjFBOkobss3i9g/edit?utm_content=DAHAj6RL9vc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-btn">
+            CLICK TO VIEW PROJECT (CANVA)
+        </a>
+        <br><br>
+
+        <a href="#main-menu" class="back-btn">← BACK TO MENU</a>
+    </div>
+</section>
+
+<footer>
+    PRESS START TO VIEW PORTFOLIO <span class="blink">█</span><br><br>
+    ผู้จัดทำ : นาย วีระวิทย์ มูลลักษณ์ ม.4/3
+</footer>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
